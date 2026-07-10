@@ -2,7 +2,7 @@
 // ATLAS SERVICE WORKER
 // ==========================================
 
-const CACHE_NAME = "atlas-cache-v3";
+const CACHE_NAME = "atlas-cache-v4s";
 
 // Archivos esenciales de Atlas
 const ARCHIVOS_CACHE = [

@@ -63,6 +63,107 @@ let indiceEditando = null;
 
 let fotoActual = "";
 
+// ==========================================
+// COMPRIMIR FOTO ANTES DE GUARDAR
+// ==========================================
+
+function comprimirFoto(
+    archivo,
+    maxDimension = 1600,
+    calidad = 0.82
+) {
+
+    return new Promise((resolve, reject) => {
+
+        const lector = new FileReader();
+
+        lector.onload = evento => {
+
+            const imagen = new Image();
+
+            imagen.onload = () => {
+
+                let ancho = imagen.width;
+                let alto = imagen.height;
+
+                // Reducir solo si la imagen es demasiado grande
+                if (
+                    ancho > maxDimension ||
+                    alto > maxDimension
+                ) {
+
+                    const escala = Math.min(
+                        maxDimension / ancho,
+                        maxDimension / alto
+                    );
+
+                    ancho = Math.round(
+                        ancho * escala
+                    );
+
+                    alto = Math.round(
+                        alto * escala
+                    );
+
+                }
+
+                const canvas =
+                    document.createElement("canvas");
+
+                canvas.width = ancho;
+                canvas.height = alto;
+
+                const contexto =
+                    canvas.getContext("2d");
+
+                contexto.drawImage(
+                    imagen,
+                    0,
+                    0,
+                    ancho,
+                    alto
+                );
+
+                const fotoComprimida =
+                    canvas.toDataURL(
+                        "image/jpeg",
+                        calidad
+                    );
+
+                resolve(fotoComprimida);
+
+            };
+
+            imagen.onerror = () => {
+
+                reject(
+                    new Error(
+                        "No se pudo procesar la imagen"
+                    )
+                );
+
+            };
+
+            imagen.src = evento.target.result;
+
+        };
+
+        lector.onerror = () => {
+
+            reject(
+                new Error(
+                    "No se pudo leer la imagen"
+                )
+            );
+
+        };
+
+        lector.readAsDataURL(archivo);
+
+    });
+
+}
+
 // =========================
 // NUMERO PAGINA
 // =========================
@@ -1985,7 +2086,7 @@ btnGuardarVuelo.addEventListener("click", async () => {
     let fotoBase64 = "";
     if (fotoInput.files.length > 0) {
         const archivo = fotoInput.files[0];
-        fotoBase64 = await convertirABase64(archivo);
+        fotoBase64 = await comprimirFoto(archivo);;
     }
 
     const vuelo = {
