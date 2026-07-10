@@ -2,7 +2,7 @@
 // ATLAS SERVICE WORKER
 // ==========================================
 
-const CACHE_NAME = "atlas-cache-v1";
+const CACHE_NAME = "atlas-cache-v2";
 
 // Archivos esenciales de Atlas
 const ARCHIVOS_CACHE = [
@@ -15,7 +15,16 @@ const ARCHIVOS_CACHE = [
     "./js/app.js",
     "./js/aeropuertos.js",
 
-    "./assets/icons/icon-512.png"
+    "./assets/icons/icon-512.png",
+
+    "./assets/portada.png",
+
+    "./assets/fondos/capitulo0.png",
+    "./assets/fondos/estadisticas.png",
+    "./assets/fondos/foto-default.jpg",
+    "./assets/fondos/imagenCapitulo.png",
+    "./assets/fondos/indice.png",
+    "./assets/fondos/postit.png"
 ];
 
 
