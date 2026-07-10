@@ -2,7 +2,7 @@
 // ATLAS SERVICE WORKER
 // ==========================================
 
-const CACHE_NAME = "atlas-cache-v2";
+const CACHE_NAME = "atlas-cache-v3";
 
 // Archivos esenciales de Atlas
 const ARCHIVOS_CACHE = [
@@ -24,7 +24,9 @@ const ARCHIVOS_CACHE = [
     "./assets/fondos/foto-default.jpg",
     "./assets/fondos/imagenCapitulo.png",
     "./assets/fondos/indice.png",
-    "./assets/fondos/postit.png"
+    "./assets/fondos/postit.png",
+
+    "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
 ];
 
 
