@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yael's Flight Logbook</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- PANTALLA INICIO -->
+        <div id="pantallaInicio">
+
+            <h1>Yael's Flight Logbook</h1>
+
+            <button id="btnNuevoVuelo">
+                ✈️ Nuevo vuelo
+            </button>
+
+            <button id="btnEditarVuelos">
+                🛠️ Editar vuelos
+            </button>
+
+            <button id="btnGenerarLibro">
+                📖 Generar libro
+            </button>
+
+            <!-- =========================
+                RESPALDO DE ATLAS
+            ========================= -->
+
+            <!-- =========================
+                RESPALDO DE BIBLIOTECA
+            ========================= -->
+
+            <div class="botones-respaldo">
+
+                <button id="btnExportarDatos">
+                    Exportar
+                </button>
+
+                <button id="btnImportarDatos">
+                    Importar
+                </button>
+
+            </div>
+
+            <input
+                type="file"
+                id="inputImportarDatos"
+                accept=".json,application/json"
+                hidden
+            >
+
+            <p class="signature">
+                Crafted by Aze
+            </p>
+
+        </div>
+
+        <!-- PANTALLA NUEVO VUELO -->
+        <div id="pantallaNuevoVuelo" class="hidden">
+
+            <button id="btnVolver">
+                ← Volver
+            </button>
+
+            <h2 id="tituloFormulario">
+                Nuevo vuelo
+            </h2>
+
+            <label for="tituloCapitulo">
+                Título del capítulo
+            </label>
+
+            <input
+                type="text"
+                id="tituloCapitulo"
+                placeholder="Opcional"
+            />
+
+            <label for="fechaVuelo">
+                Fecha
+            </label>
+
+            <input
+                type="date"
+                id="fechaVuelo"
+            />
+
+            <label for="origen">
+                Origen (IATA)
+            </label>
+
+            <input
+                type="text"
+                id="origen"
+                maxlength="3"
+                placeholder="MEX"
+            />
+
+            <div id="infoOrigen" class="infoAeropuerto"></div>
+
+            <label for="destino">
+                Destino (IATA)
+            </label>
+
+            <input
+                type="text"
+                id="destino"
+                maxlength="3"
+                placeholder="MAD"
+            />
+            <div id="infoDestino" class="infoAeropuerto"></div>
+
+            <label for="aerolinea">
+                Aerolínea
+            </label>
+
+            <input
+                type="text"
+                id="aerolinea"
+                placeholder="Aeroméxico"
+            />
+
+            <label for="numeroVuelo">
+                Número de vuelo
+            </label>
+
+            <input
+                type="text"
+                id="numeroVuelo"
+                placeholder="AM21"
+            />
+
+            <label for="aeronave">
+                Aeronave
+            </label>
+
+            <input
+                type="text"
+                id="aeronave"
+                placeholder="Boeing 787-9 Dreamliner"
+            />
+
+            <label>
+                Duración
+            </label>
+
+            <div class="duracion-container">
+
+                <div>
+                    <label for="horasVuelo">
+                        Horas
+                    </label>
+
+                    <input
+                        type="number"
+                        id="horasVuelo"
+                        min="0"
+                        placeholder="11"
+                    />
+                </div>
+
+                <div>
+                    <label for="minutosVuelo">
+                        Minutos
+                    </label>
+
+                    <input
+                        type="number"
+                        id="minutosVuelo"
+                        min="0"
+                        max="59"
+                        placeholder="20"
+                    />
+                </div>
+
+            </div>
+
+            <label for="acompanantes">
+                Acompañantes (opcional)
+            </label>
+
+            <input
+                type="text"
+                id="acompanantes"
+                placeholder="Aze, Mamá, Papá, Sebas..."
+            />
+
+            <label for="fotoVuelo">
+                Foto (opcional)
+            </label>
+
+            <input
+                type="file"
+                id="fotoVuelo"
+                accept="image/*"
+            />
+
+            <label for="notas">
+                Notas (opcional)
+            </label>
+
+            <textarea
+                id="notas"
+                rows="5"
+                placeholder="Escribe aquí tus notas del vuelo..."
+            ></textarea>
+
+            <button id="btnGuardarVuelo">
+                Guardar vuelo
+            </button>
+
+                </div>
+
+        <!-- PANTALLA EDITAR VUELOS -->
+        <div id="pantallaEditarVuelos" class="hidden">
+
+            <button id="btnVolverEditar">
+                ← Volver
+            </button>
+
+            <h2>Editar vuelos</h2>
+
+            <div id="listaVuelos">
+            </div>
+
+        </div>
+
+        <!-- PANTALLA DETALLE VUELO -->
+        <div id="pantallaDetalleVuelo" class="hidden">
+
+            <button id="btnVolverDetalle">
+                ← Volver
+            </button>
+
+            <div id="contenidoDetalleVuelo">
+
+            </div>
+
+        </div>
+
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="js/aeropuertos.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
