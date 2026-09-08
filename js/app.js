@@ -39,6 +39,54 @@ document.getElementById("infoOrigen");
 const infoDestino =
 document.getElementById("infoDestino");
 
+// ============================================================================================
+// PANTALLA DE CARGA PARA PDF
+// ==========================================
+
+const pantallaCargaPDF =
+    document.getElementById("pantallaCargaPDF");
+
+function mostrarPantallaCargaPDF() {
+
+    if (
+        pantallaCargaPDF
+    ) {
+
+        pantallaCargaPDF.classList.remove(
+            "oculto"
+        );
+
+    }
+
+}
+
+function ocultarPantallaCargaPDF() {
+
+    if (
+        pantallaCargaPDF
+    ) {
+
+        pantallaCargaPDF.classList.add(
+            "oculto"
+        );
+
+    }
+
+}
+
+function esperarRenderizado() {
+
+    return new Promise(resolve => {
+
+        setTimeout(
+            resolve,
+            100
+        );
+
+    });
+
+}
+
 // =========================
 // LIBRO
 // =========================
@@ -576,7 +624,9 @@ function formatearFecha(fecha) {
 // =============================================================================================================================
 // GENERAR LIBRO
 // =============================================================================================================================
-btnGenerarLibro.addEventListener("click", () => {
+btnGenerarLibro.addEventListener("click", async () => {
+     mostrarPantallaCargaPDF();
+     await esperarRenderizado();
 
     const { jsPDF } = window.jspdf;
 
@@ -1941,6 +1991,8 @@ btnGenerarLibro.addEventListener("click", () => {
         pdf.save(
             "Yaels-Flight-Logbook.pdf"
         );
+
+        ocultarPantallaCargaPDF();
 
     };
 

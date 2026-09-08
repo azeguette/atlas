@@ -194,3 +194,88 @@ textarea {
     width: auto;
     min-width: 0;
 }
+
+/* ==========================================
+   PANTALLA DE CARGA PDF
+========================================== */
+
+.pantalla-carga {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background: rgba(255, 248, 238, 0.92);
+    backdrop-filter: blur(4px);
+}
+
+.pantalla-carga.oculto {
+    display: none;
+}
+
+.tarjeta-carga {
+    width: 100%;
+    max-width: 340px;
+
+    padding: 32px 24px;
+
+    text-align: center;
+
+    background: #fffdf8;
+    border: 1px solid rgba(90, 62, 43, 0.18);
+    border-radius: 24px;
+
+    box-shadow: 0 16px 40px rgba(65, 45, 30, 0.18);
+}
+
+.icono-carga {
+    margin-bottom: 12px;
+
+    font-size: 44px;
+
+    animation: vuelo-carga 1.4s ease-in-out infinite;
+}
+
+.tarjeta-carga h2 {
+    margin: 0 0 10px;
+
+    font-size: 24px;
+    font-weight: 700;
+    color: #4b3325;
+}
+
+.tarjeta-carga p {
+    margin: 0;
+
+    font-size: 16px;
+    color: #5f4a3c;
+}
+
+.detalle-carga {
+    margin-top: 12px !important;
+
+    font-size: 13px !important;
+    line-height: 1.4;
+    opacity: 0.75;
+}
+
+@keyframes vuelo-carga {
+
+    0% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(4deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(-4deg);
+    }
+
+}
