@@ -642,9 +642,10 @@ btnGenerarLibro.addEventListener("click", async () => {
     const { jsPDF } = window.jspdf;
 
     const pdf = new jsPDF({
-        orientation: "portrait",
-        unit: "px",
-        format: [1072, 1448]
+    orientation: "portrait",
+    unit: "px",
+    format: [1072, 1448],
+    compress: true
     });
 
     const pageWidth =
