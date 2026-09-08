@@ -39,14 +39,22 @@ document.getElementById("infoOrigen");
 const infoDestino =
 document.getElementById("infoDestino");
 
-// ============================================================================================
+// ==========================================
 // PANTALLA DE CARGA PARA PDF
 // ==========================================
 
-const pantallaCargaPDF =
-    document.getElementById("pantallaCargaPDF");
+function obtenerPantallaCargaPDF() {
+
+    return document.getElementById(
+        "pantallaCargaPDF"
+    );
+
+}
 
 function mostrarPantallaCargaPDF() {
+
+    const pantallaCargaPDF =
+        obtenerPantallaCargaPDF();
 
     if (
         pantallaCargaPDF
@@ -61,6 +69,9 @@ function mostrarPantallaCargaPDF() {
 }
 
 function ocultarPantallaCargaPDF() {
+
+    const pantallaCargaPDF =
+        obtenerPantallaCargaPDF();
 
     if (
         pantallaCargaPDF
@@ -80,7 +91,7 @@ function esperarRenderizado() {
 
         setTimeout(
             resolve,
-            100
+            300
         );
 
     });
